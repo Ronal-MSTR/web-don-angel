@@ -1,0 +1,189 @@
+import { useEffect, useState } from "react";
+
+const ORIGIN_SLIDES = [
+  {
+    id: "tierra-tumbes",
+    tabLabel: "Tierra de Tumbes",
+    badge: "Origen",
+    title: "Todo comienza en la tierra de Tumbes",
+    description:
+      "Cada cosecha representa meses de paciencia, observando el clima y respetando el tiempo exacto que necesita el cultivo.",
+    bgImage: "/campo.webp",
+    highlights: [
+      { icon: "bi-geo-alt", label: "Región", value: "Tumbes, Perú" },
+      { icon: "bi-calendar3", label: "Ciclo", value: "Meses de cultivo" },
+      { icon: "bi-heart", label: "Identidad", value: "Tradición familiar" },
+    ],
+    ctaText: "Consultar cosecha por WhatsApp",
+    waMessage:
+      "Hola, quisiera conocer más sobre el arroz de Tumbes y su disponibilidad.",
+  },
+  {
+    id: "generaciones-campo",
+    tabLabel: "Generaciones",
+    badge: "Conocimiento",
+    title: "Un saber que no viene de un manual",
+    description:
+      "Generaciones trabajando el campo han perfeccionado cada etapa, desde la siembra hasta el pilado y la selección del grano.",
+    bgImage: "/sacos.webp",
+    highlights: [
+      { icon: "bi-people", label: "Legado", value: "Generaciones arroceras" },
+      { icon: "bi-check2-circle", label: "Selección", value: "Extra Premium y Añejo" },
+      { icon: "bi-box-seam", label: "Formatos", value: "50 kg y 1 a 3 kg" },
+    ],
+    ctaText: "Cotizar con asesor",
+    waMessage:
+      "Hola, deseo cotizar Arroz Don Ángel Extra Premium y Extra Añejo.",
+  },
+];
+
+const AUTOPLAY_MS = 4000;
+
+export default function OriginCarousel({ getWhatsAppLink }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % ORIGIN_SLIDES.length);
+    }, AUTOPLAY_MS);
+
+    return () => window.clearInterval(timer);
+  }, [activeIndex]);
+
+  const progressWidth = `${((activeIndex + 1) / ORIGIN_SLIDES.length) * 100}%`;
+
+  return (
+    <section
+      aria-label="Historia y origen de Arroz Don Ángel"
+      className="da-carousel-section text-white"
+    >
+      <div className="carousel slide carousel-fade">
+        <div className="carousel-inner">
+          {ORIGIN_SLIDES.map((slide, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <div
+                key={slide.id}
+                className={`carousel-item da-carousel-slide ${isActive ? "active" : ""}`}
+              >
+                <div
+                  className="da-carousel-bg"
+                  style={{ backgroundImage: `url("${slide.bgImage}")` }}
+                />
+                <div className="da-carousel-overlay" />
+
+                <div className="container da-carousel-content">
+                  <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div className="d-flex flex-wrap gap-2" role="tablist">
+                      {ORIGIN_SLIDES.map((item, tabIdx) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setActiveIndex(tabIdx)}
+                          className={`btn btn-sm rounded-pill px-3 py-2 fw-semibold da-carousel-tab ${
+                            tabIdx === activeIndex ? "active" : ""
+                          }`}
+                        >
+                          {item.tabLabel}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="d-flex align-items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveIndex(
+                            (prev) => (prev - 1 + ORIGIN_SLIDES.length) % ORIGIN_SLIDES.length
+                          )
+                        }
+                        className="btn btn-outline-light btn-sm rounded-circle"
+                        style={{ width: "38px", height: "38px" }}
+                        aria-label="Anterior"
+                      >
+                        <i className="bi bi-chevron-left"></i>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveIndex((prev) => (prev + 1) % ORIGIN_SLIDES.length)
+                        }
+                        className="btn btn-outline-light btn-sm rounded-circle"
+                        style={{ width: "38px", height: "38px" }}
+                        aria-label="Siguiente"
+                      >
+                        <i className="bi bi-chevron-right"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="row align-items-center g-4">
+                    <div className="col-lg-7">
+                      <span className="badge bg-da-accent text-white px-3 py-2 mb-3 fw-bold">
+                        {slide.badge}
+                      </span>
+                      <h2 className="display-5 fw-bold mb-3">{slide.title}</h2>
+                      <p className="lead mb-4" style={{ color: "#f5f1e6", opacity: 0.9 }}>
+                        {slide.description}
+                      </p>
+                      <a
+                        href={getWhatsAppLink(slide.waMessage)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-da-accent btn-lg px-4 rounded-pill shadow"
+                      >
+                        <i className="bi bi-whatsapp me-2"></i>
+                        {slide.ctaText}
+                      </a>
+                    </div>
+
+                    <div className="col-lg-5">
+                      <div className="da-carousel-card rounded-4 p-4 shadow-lg">
+                        <div className="d-flex align-items-center justify-content-between mb-3">
+                          <span className="fw-bold text-uppercase small text-da-accent">
+                            Detalle
+                          </span>
+                          <span className="small fw-semibold text-secondary">
+                            0{index + 1} / 0{ORIGIN_SLIDES.length}
+                          </span>
+                        </div>
+                        <div className="d-flex flex-column gap-3">
+                          {slide.highlights.map((item) => (
+                            <div
+                              key={item.label}
+                              className="d-flex align-items-center gap-3 p-3 rounded-3 bg-white"
+                            >
+                              <div
+                                className="d-flex align-items-center justify-content-center rounded-3 bg-da-soft text-da-primary flex-shrink-0"
+                                style={{ width: "44px", height: "44px" }}
+                              >
+                                <i className={`bi ${item.icon} fs-5 text-da-accent`}></i>
+                              </div>
+                              <div>
+                                <div className="small text-muted">{item.label}</div>
+                                <div className="fw-bold text-da-primary">{item.value}</div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-4">
+                    <div className="da-carousel-progress">
+                      <div
+                        className="da-carousel-progress-bar"
+                        style={{ width: progressWidth }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
