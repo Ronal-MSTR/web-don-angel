@@ -2,6 +2,24 @@ import { useEffect, useState } from "react";
 
 const ORIGIN_SLIDES = [
   {
+    id: "portada-principal",
+    tabLabel: "Portada",
+    badge: "Directo desde Tumbes, Perú",
+    title: "El arroz de siempre, con el respaldo de Don Ángel",
+    description:
+      "Grano seleccionado de Tumbes en presentaciones de 50 kg para abastecimiento mayorista y nueva línea de 1 a 3 kg para el hogar y bodegas.",
+    bgImage: "/portada.webp",
+    cardTitle: "El sello de Don Ángel",
+    highlights: [
+      { icon: "bi-box-seam", label: "Mayorista", value: "Sacos de 50 kg" },
+      { icon: "bi-bag-check", label: "Hogar y bodega", value: "Bolsas de 1 a 3 kg" },
+      { icon: "bi-award", label: "Calidad", value: "Extra Premium y Añejo" },
+    ],
+    ctaText: "Cotizar por WhatsApp",
+    waMessage:
+      "Hola, deseo cotizar Arroz Don Ángel (sacos de 50 kg o bolsas de 1 a 3 kg).",
+  },
+  {
     id: "tierra-tumbes",
     tabLabel: "Tierra de Tumbes",
     badge: "Origen",
@@ -9,6 +27,7 @@ const ORIGIN_SLIDES = [
     description:
       "Cada cosecha representa meses de paciencia, observando el clima y respetando el tiempo exacto que necesita el cultivo.",
     bgImage: "/campo.webp",
+    cardTitle: "Detalle",
     highlights: [
       { icon: "bi-geo-alt", label: "Región", value: "Tumbes, Perú" },
       { icon: "bi-calendar3", label: "Ciclo", value: "Meses de cultivo" },
@@ -26,6 +45,7 @@ const ORIGIN_SLIDES = [
     description:
       "Generaciones trabajando el campo han perfeccionado cada etapa, desde la siembra hasta el pilado y la selección del grano.",
     bgImage: "/sacos.webp",
+    cardTitle: "Detalle",
     highlights: [
       { icon: "bi-people", label: "Legado", value: "Generaciones arroceras" },
       { icon: "bi-check2-circle", label: "Selección", value: "Extra Premium y Añejo" },
@@ -54,13 +74,16 @@ export default function OriginCarousel({ getWhatsAppLink }) {
 
   return (
     <section
-      aria-label="Historia y origen de Arroz Don Ángel"
-      className="da-carousel-section text-white"
+      id="inicio"
+      aria-label="Portada e historia de Arroz Don Ángel"
+      className="da-carousel-section da-carousel-hero text-white"
     >
       <div className="carousel slide carousel-fade">
         <div className="carousel-inner">
           {ORIGIN_SLIDES.map((slide, index) => {
             const isActive = index === activeIndex;
+            const HeadingTag = index === 0 ? "h1" : "h2";
+
             return (
               <div
                 key={slide.id}
@@ -122,26 +145,36 @@ export default function OriginCarousel({ getWhatsAppLink }) {
                       <span className="badge bg-da-accent text-white px-3 py-2 mb-3 fw-bold">
                         {slide.badge}
                       </span>
-                      <h2 className="display-5 fw-bold mb-3">{slide.title}</h2>
+                      <HeadingTag className="display-5 fw-bold mb-3">
+                        {slide.title}
+                      </HeadingTag>
                       <p className="lead mb-4" style={{ color: "#f5f1e6", opacity: 0.9 }}>
                         {slide.description}
                       </p>
-                      <a
-                        href={getWhatsAppLink(slide.waMessage)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-da-accent btn-lg px-4 rounded-pill shadow"
-                      >
-                        <i className="bi bi-whatsapp me-2"></i>
-                        {slide.ctaText}
-                      </a>
+                      <div className="d-flex flex-wrap gap-3">
+                        <a
+                          href={getWhatsAppLink(slide.waMessage)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-da-accent btn-lg px-4 rounded-pill shadow"
+                        >
+                          <i className="bi bi-whatsapp me-2"></i>
+                          {slide.ctaText}
+                        </a>
+                        <a
+                          href="#presentaciones"
+                          className="btn btn-outline-light btn-lg px-4 rounded-pill"
+                        >
+                          Ver presentaciones
+                        </a>
+                      </div>
                     </div>
 
                     <div className="col-lg-5">
                       <div className="da-carousel-card rounded-4 p-4 shadow-lg">
                         <div className="d-flex align-items-center justify-content-between mb-3">
                           <span className="fw-bold text-uppercase small text-da-accent">
-                            Detalle
+                            {slide.cardTitle}
                           </span>
                           <span className="small fw-semibold text-secondary">
                             0{index + 1} / 0{ORIGIN_SLIDES.length}
