@@ -96,49 +96,22 @@ export default function OriginCarousel({ getWhatsAppLink }) {
                 <div className="da-carousel-overlay" />
 
                 <div className="container da-carousel-content">
-                  <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-                    <div className="d-flex flex-wrap gap-2" role="tablist">
-                      {ORIGIN_SLIDES.map((item, tabIdx) => (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => setActiveIndex(tabIdx)}
-                          className={`btn btn-sm rounded-pill px-3 py-2 fw-semibold da-carousel-tab ${
-                            tabIdx === activeIndex ? "active" : ""
-                          }`}
-                        >
-                          {item.tabLabel}
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="d-flex align-items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveIndex(
-                            (prev) => (prev - 1 + ORIGIN_SLIDES.length) % ORIGIN_SLIDES.length
-                          )
-                        }
-                        className="btn btn-outline-light btn-sm rounded-circle"
-                        style={{ width: "38px", height: "38px" }}
-                        aria-label="Anterior"
-                      >
-                        <i className="bi bi-chevron-left"></i>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveIndex((prev) => (prev + 1) % ORIGIN_SLIDES.length)
-                        }
-                        className="btn btn-outline-light btn-sm rounded-circle"
-                        style={{ width: "38px", height: "38px" }}
-                        aria-label="Siguiente"
-                      >
-                        <i className="bi bi-chevron-right"></i>
-                      </button>
-                    </div>
-                  </div>
+                  <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div className="d-flex flex-wrap gap-2" role="tablist">
+    {ORIGIN_SLIDES.map((item, tabIdx) => (
+      <button
+        key={item.id}
+        type="button"
+        onClick={() => setActiveIndex(tabIdx)}
+        className={`btn btn-sm rounded-pill px-3 py-2 fw-semibold da-carousel-tab ${
+          tabIdx === activeIndex ? "active" : ""
+        }`}
+      >
+        {item.tabLabel}
+      </button>
+    ))}
+  </div>
+</div>
 
                   <div className="row align-items-center g-4">
                     <div className="col-lg-7">
