@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import OriginCarousel from "./components/OriginCarousel";
 
-const WHATSAPP_NUMBER = "51999999999"; // <-- Reemplaza por el número real
+const WHATSAPP_NUMBER = "949477071"; // <-- Reemplaza por el número real
 
 const getWhatsAppLink = (mensaje) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const ORIGIN_SLIDES = [
   {
@@ -57,10 +57,11 @@ const ORIGIN_SLIDES = [
   },
 ];
 
-const AUTOPLAY_MS = 4000;
+const AUTOPLAY_MS = 4500;
 
 export default function OriginCarousel({ getWhatsAppLink }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef(null);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -70,6 +71,23 @@ export default function OriginCarousel({ getWhatsAppLink }) {
     return () => window.clearInterval(timer);
   }, [activeIndex]);
 
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 45) {
+      if (diff > 0) {
+        setActiveIndex((prev) => (prev + 1) % ORIGIN_SLIDES.length);
+      } else {
+        setActiveIndex((prev) => (prev - 1 + ORIGIN_SLIDES.length) % ORIGIN_SLIDES.length);
+      }
+    }
+    touchStartX.current = null;
+  };
+
   const progressWidth = `${((activeIndex + 1) / ORIGIN_SLIDES.length) * 100}%`;
 
   return (
@@ -77,6 +95,8 @@ export default function OriginCarousel({ getWhatsAppLink }) {
       id="inicio"
       aria-label="Portada e historia de Arroz Don Ángel"
       className="da-carousel-section da-carousel-hero text-white"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       <div className="carousel slide carousel-fade">
         <div className="carousel-inner">
@@ -96,40 +116,50 @@ export default function OriginCarousel({ getWhatsAppLink }) {
                 <div className="da-carousel-overlay" />
 
                 <div className="container da-carousel-content">
-                  <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-  <div className="d-flex flex-wrap gap-2" role="tablist">
-    {ORIGIN_SLIDES.map((item, tabIdx) => (
-      <button
-        key={item.id}
-        type="button"
-        onClick={() => setActiveIndex(tabIdx)}
-        className={`btn btn-sm rounded-pill px-3 py-2 fw-semibold da-carousel-tab ${
-          tabIdx === activeIndex ? "active" : ""
-        }`}
-      >
-        {item.tabLabel}
-      </button>
-    ))}
-  </div>
-</div>
+                  {/* Pestañas deslizables horizontalmente en pantallas muy estrechas */}
+                  <div className="mb-3 mb-md-4">
+                    <div
+                      className="da-carousel-tabs-scroll d-flex flex-nowrap flex-sm-wrap gap-2"
+                      role="tablist"
+                    >
+                      {ORIGIN_SLIDES.map((item, tabIdx) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setActiveIndex(tabIdx)}
+                          className={`btn btn-sm rounded-pill px-3 py-2 fw-semibold text-nowrap da-carousel-tab ${
+                            tabIdx === activeIndex ? "active" : ""
+                          }`}
+                        >
+                          {item.tabLabel}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
 
-                  <div className="row align-items-center g-4">
+                  <div className="row align-items-center g-3 g-lg-4">
+                    {/* Texto principal y botones */}
                     <div className="col-lg-7">
-                      <span className="badge bg-da-accent text-white px-3 py-2 mb-3 fw-bold">
+                      <span className="badge bg-da-accent text-white px-3 py-2 mb-2 mb-md-3 fw-bold">
                         {slide.badge}
                       </span>
-                      <HeadingTag className="display-5 fw-bold mb-3">
+                      <HeadingTag className="display-5 fw-bold mb-2 mb-md-3 da-hero-title">
                         {slide.title}
                       </HeadingTag>
-                      <p className="lead mb-4" style={{ color: "#f5f1e6", opacity: 0.9 }}>
+                      <p
+                        className="lead mb-3 mb-md-4 da-hero-desc"
+                        style={{ color: "#f5f1e6", opacity: 0.92 }}
+                      >
                         {slide.description}
                       </p>
-                      <div className="d-flex flex-wrap gap-3">
+
+                      {/* En móvil ocupan el 100% del ancho; en sm+ van en fila */}
+                      <div className="d-grid d-sm-flex flex-wrap gap-2 gap-sm-3">
                         <a
                           href={getWhatsAppLink(slide.waMessage)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="btn btn-da-accent btn-lg px-4 rounded-pill shadow"
+                          className="btn btn-da-accent btn-lg px-4 rounded-pill shadow fw-semibold"
                         >
                           <i className="bi bi-whatsapp me-2"></i>
                           {slide.ctaText}
@@ -143,9 +173,10 @@ export default function OriginCarousel({ getWhatsAppLink }) {
                       </div>
                     </div>
 
-                    <div className="col-lg-5">
-                      <div className="da-carousel-card rounded-4 p-4 shadow-lg">
-                        <div className="d-flex align-items-center justify-content-between mb-3">
+                    {/* Tarjeta de detalles */}
+                    <div className="col-lg-5 mt-3 mt-lg-0">
+                      <div className="da-carousel-card rounded-4 p-3 p-sm-4 shadow-lg">
+                        <div className="d-flex align-items-center justify-content-between mb-2 mb-sm-3">
                           <span className="fw-bold text-uppercase small text-da-accent">
                             {slide.cardTitle}
                           </span>
@@ -153,21 +184,20 @@ export default function OriginCarousel({ getWhatsAppLink }) {
                             0{index + 1} / 0{ORIGIN_SLIDES.length}
                           </span>
                         </div>
-                        <div className="d-flex flex-column gap-3">
+                        <div className="d-flex flex-column gap-2 gap-sm-3">
                           {slide.highlights.map((item) => (
                             <div
                               key={item.label}
-                              className="d-flex align-items-center gap-3 p-3 rounded-3 bg-white"
+                              className="d-flex align-items-center gap-2 gap-sm-3 p-2 p-sm-3 rounded-3 bg-white da-highlight-item"
                             >
-                              <div
-                                className="d-flex align-items-center justify-content-center rounded-3 bg-da-soft text-da-primary flex-shrink-0"
-                                style={{ width: "44px", height: "44px" }}
-                              >
-                                <i className={`bi ${item.icon} fs-5 text-da-accent`}></i>
+                              <div className="da-highlight-icon d-flex align-items-center justify-content-center rounded-3 bg-da-soft text-da-primary flex-shrink-0">
+                                <i className={`bi ${item.icon} text-da-accent`}></i>
                               </div>
-                              <div>
-                                <div className="small text-muted">{item.label}</div>
-                                <div className="fw-bold text-da-primary">{item.value}</div>
+                              <div className="min-w-0">
+                                <div className="small text-muted lh-sm">{item.label}</div>
+                                <div className="fw-bold text-da-primary da-highlight-value">
+                                  {item.value}
+                                </div>
                               </div>
                             </div>
                           ))}
@@ -176,7 +206,8 @@ export default function OriginCarousel({ getWhatsAppLink }) {
                     </div>
                   </div>
 
-                  <div className="mt-4">
+                  {/* Barra de progreso */}
+                  <div className="mt-3 mt-md-4">
                     <div className="da-carousel-progress">
                       <div
                         className="da-carousel-progress-bar"
